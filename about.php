@@ -1,5 +1,6 @@
 <?php
     include "header.php";
+    include "koneksi.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,33 +29,33 @@
     </p>
 </div>
 
-<!-- Members Section -->
 <div class="container text-center my-5">
     <h2 class="mb-5">INTERNSHIP</h2>
     <div class="row g-4">
-        <div class="col-md-6">
-            <img src="Ecil.jpeg" width="100">
-            <h5 class="mt-3">Cecilia Margaretha</h5>
-            <p>(31230010)<br>Informatics Engineering</p>
-        </div>
+        <?php
+            // Fetch data from the internship table
+            $sql = "SELECT avatar, nama, nim, jurusan FROM internship";
+            $result = mysqli_query($conn, $sql);
 
-        <div class="col-md-6">
-            <img src="Dean.jpeg" width="100">
-            <h5 class="mt-3">Sutri Ajeng Neng Rahayu</h5>
-            <p>(31230030)<br>Informatics Engineering</p>
-        </div>
-
-        <div class="col-md-6">
-            <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" width="100">
-            <h5 class="mt-3">Jason Christov Kesuma</h5>
-            <p>(31230019)<br>Informatics Engineering</p>
-        </div>
-
-        <div class="col-md-6">
-            <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" width="100">
-            <h5 class="mt-3">Yudhistira Nalendra Aryadhewa</h5>
-            <p>(31230031)<br>Informatics Engineering</p>
-        </div>
+            if (mysqli_num_rows($result) > 0) {
+                // Loop through the database results
+                while($row = mysqli_fetch_assoc($result)) {
+                    
+                    // If the avatar field is empty, use a default placeholder image
+                    $avatar = !empty($row['avatar']) ? $row['avatar'] : 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+                    
+                    ?>
+                    <div class="col-md-6">
+                        <img src="<?php echo $avatar; ?>" class="rounded-circle shadow-sm" style="width: 130px; height: 130px; object-fit: cover;" alt="Avatar">
+                        <h5 class="mt-3"><?php echo $row['nama']; ?></h5>
+                        <p class="text-muted">(<?php echo $row['nim']; ?>)<br><?php echo $row['jurusan']; ?></p>
+                    </div>
+                    <?php
+                }
+            } else {
+                echo '<div class="col-12"><p class="text-muted">No internship data found.</p></div>';
+            }
+        ?>
     </div>
 </div>
 

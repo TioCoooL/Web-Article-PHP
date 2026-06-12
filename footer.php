@@ -1,3 +1,5 @@
+<hr class="m-0">
+    <br>
 <footer class="bg-light py-4 mt-5">
         <div class="container">
             <div class="row text-center text-md-start">
